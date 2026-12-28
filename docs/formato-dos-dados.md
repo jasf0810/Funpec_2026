@@ -11,6 +11,8 @@ Cada visita gera um arquivo `ED<n>-LB<n>_AAAA-MM-DD.zip`, por exemplo `ED1-LB1_2
 
 Os `.csv` usam `;` como separador e codificação UTF-8, e abrem direto no Excel.
 
+**Fonte oficial.** O `dados.json` é a fonte oficial da visita: contém tudo o que foi registrado (identificação, equipe, entrevista, fotos da planta, pendências etc.). `itens.csv` e `ocorrencias.csv` são cópias derivadas dele, geradas no momento da exportação, só para facilitar a abertura no Excel; a única coluna a mais é "Ficha" (o LB- da visita). Em caso de divergência, vale o `dados.json`. Não edite os CSVs à mão para corrigir dados: corrija na visita e exporte de novo.
+
 ## Estrutura do `dados.json`
 
 ```
