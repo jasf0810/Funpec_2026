@@ -1,0 +1,67 @@
+# Roteiro de teste no tablet (viabilidade do app)
+
+Objetivo: verificar se a ficha do laboratório (protótipo v0.1) é utilizável em campo no tablet Android.
+Use **somente dados fictícios** (nomes, laboratório, fotos de objetos quaisquer). Não envie nada disso ao repositório.
+
+Endereço: https://jasf0810.github.io/Funpec_2026/
+
+Anote o modelo do tablet, a versão do Android e a do Chrome: ____________________
+
+Para cada passo marque OK, FALHOU ou OBS e escreva o que viu.
+
+## 1. Instalação (com internet)
+1. No Chrome do tablet, abra o endereço. A página inicial carrega? 
+2. Toque em "Abrir o formulário". O app abre?
+3. Menu ⋮ → "Adicionar à tela inicial" ou "Instalar app". A opção aparece?
+4. Abra pelo ícone criado. Abre em tela cheia, sem barra do navegador? O ícone e o nome estão corretos?
+5. Gire o tablet (retrato e paisagem). O layout continua utilizável?
+
+## 2. Funcionamento offline
+1. Com o app já aberto uma vez com internet, ative o modo avião (e desligue o Wi-Fi).
+2. Feche o app totalmente e abra de novo pelo ícone. Carrega sem internet?
+3. Faça os passos 3 e 4 abaixo ainda em modo avião.
+
+## 3. Preenchimento de uma visita fictícia
+1. Crie uma visita. Preencha a identificação (ED-1, LB-1, nome fictício, data, horários, uso, planta).
+2. Adicione 2 pessoas na equipe. Os botões são fáceis de tocar? O teclado atrapalha a tela?
+3. Aba Itens: marque C, NC, NA e ND em vários itens. Os textos de parâmetro são legíveis?
+4. Marque 3 itens como NC e crie ocorrências (local, valor medido, observação).
+5. Em cada ocorrência, tire uma foto com a câmera do tablet. A câmera abre? A foto aparece na ocorrência? Anote o nome gerado (esperado: ED1-LB1_F01.jpg).
+6. Fotografe a planta ou croqui (qualquer papel).
+7. Aba Entrevista: responda duas perguntas.
+8. Cronometre: quanto tempo levou para preencher cerca de 10 itens com 3 ocorrências e fotos? ______ min
+9. Percebeu lentidão, travamento ou fotos muito pesadas?
+
+## 4. Salvamento e retomada
+1. Feche o app no meio do preenchimento (sem tocar em nada de "salvar").
+2. Abra de novo. A visita aparece na lista inicial com tudo o que foi digitado, inclusive as fotos?
+3. Reinicie o tablet e repita. Os dados continuam lá?
+4. Deixe o app em segundo plano por alguns minutos, volte. Os dados continuam lá?
+
+## 5. Verificar e exportar
+1. Aba "Verificar e exportar". As pendências e avisos aparecem de forma compreensível?
+2. Exporte com pendências (deixe algo faltando de propósito). Permite exportar?
+3. Corrija e exporte de novo. Aparece a tela de compartilhamento do Android?
+4. Escolha "Drive" e salve na pasta de testes (não use "Visitas Realizadas"). Funcionou?
+5. Se não compartilhar, o download alternativo funciona? Onde o arquivo foi parar?
+6. Nome do arquivo esperado: ED1-LB1_AAAA-MM-DD.zip.
+
+## 6. Conferência do .zip (no computador)
+1. Baixe o .zip do Drive e abra.
+2. Contém dados.json, itens.csv, ocorrencias.csv e a pasta fotos/?
+3. Abra os CSV no Excel. Acentos corretos? Colunas separadas?
+4. As fotos abrem e têm tamanho razoável (lado maior de 1600 px)?
+5. O dados.json lista as pendências na exportação feita com pendências?
+
+## 7. Atualização do app
+Só depois que eu publicar uma nova versão: abra o app com internet, feche, abra de novo. A versão nova aparece? As visitas antigas continuam abrindo?
+
+## 8. Impressão (ligada à D7)
+No app instalado, tente a impressão do Chrome (menu ⋮ → Imprimir → Salvar como PDF) em qualquer tela. A opção existe no app instalado ou só no Chrome comum? 
+
+## Resultado
+Pontos que impedem o uso em campo: 
+
+Pontos incômodos, mas aceitáveis: 
+
+Sugestões: 
