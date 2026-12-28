@@ -1,0 +1,4 @@
+# Arquivos exportados em campo e fotos NAO devem ir para este repositorio publico
+*.zip
+*.jpg
+*.jpeg
