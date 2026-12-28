@@ -1,0 +1,60 @@
+# Funpec_2026 — Ficha digital de levantamento de acessibilidade
+
+## Objetivo
+App web offline para tablets Android, usado pela equipe do Projeto 125/2026
+(FUNPEC/UFRN) no levantamento de acessibilidade de laboratórios da UFRN
+(referência: ABNT NBR 9050:2020). Os dados são preenchidos em campo, ficam no
+aparelho e saem como arquivo .zip, salvo pela equipe no Google Drive do projeto
+(pasta "Visitas Realizadas"). Os relatórios são compilados fora do app a partir
+desses arquivos.
+
+## Papéis
+- Claude Code (VS Code): implementa, testa, faz commits.
+- Claude (chat): planeja, escreve os prompts de cada fase e revisa.
+- Trabalho em fases curtas. Ao fim de cada fase: PARE, relate e aguarde revisão.
+  Não comece a fase seguinte por conta própria.
+
+## Estrutura
+- index.html          página inicial pública (link + instruções)
+- coleta/             o app: index.html (tudo), sw.js, manifest.webmanifest, ícones
+- docs/               decisões, estudos, instalação, formato dos dados (Markdown)
+
+## Decisões tomadas
+- D1 Dados durante a vistoria: IndexedDB no aparelho, salvamento automático a
+  cada alteração; visitas retomadas pela lista inicial; navigator.storage.persist().
+- D2 Offline: PWA (manifest + service worker com cache). Instalação pelo Chrome
+  ("Adicionar à tela inicial"). Ao mudar o app, alterar VERSAO em coleta/sw.js.
+- D3 Saída: .zip por visita (dados.json com versão do formulário, itens.csv,
+  ocorrencias.csv com ";" e BOM UTF-8, fotos/). Compartilhamento pelo Android
+  (navigator.share) com download como alternativa. Formato em docs/formato-dos-dados.md.
+- D4 Fotos: <input type=file capture=environment>; reduzidas a 1600 px, JPEG 0,82;
+  nome automático ED<n>-LB<n>_Fnn.jpg; vinculadas a ocorrências e à planta.
+- D5 Equipe: mínimo 2 pessoas; todos os membros respondem pelo levantamento.
+- D6 Validação: pendências obrigatórias e avisos; exportar com pendências é
+  permitido, e elas vão registradas no dados.json.
+
+## Convenções
+- HTML, CSS e JavaScript puros, sem build e sem dependências externas.
+  O app inteiro fica em coleta/index.html enquanto for administrável.
+- Interface e textos em português do Brasil.
+- Mudança no formato do dados.json: incrementar VERSAO_FORM e registrar em
+  docs/formato-dos-dados.md. Arquivos de versões anteriores devem continuar legíveis.
+- Visitas já salvas nos tablets devem continuar abrindo após atualizações
+  (migrar dados antigos, nunca descartar).
+- Commits pequenos, mensagem em português, prefixo "Fase N:" quando for de fase.
+
+## Regras
+- O repositório e o GitHub Pages são PÚBLICOS. Nunca versionar dados de vistorias
+  reais: exportações .zip, fotos, nomes, endereços, achados. Para testes use
+  dados fictícios e não os commite.
+- Nada específico de uma máquina (caminhos absolutos, credenciais, configurações
+  locais) entra no repositório. Duas máquinas: git pull antes, commit e push ao fim.
+- Não carregar scripts, fontes ou estilos de servidores externos.
+- Antes de concluir uma fase, testar no navegador o que foi alterado.
+
+## Em aberto
+- Gerar em campo um PDF da ficha preenchida, ou só o .zip?
+- Fotos vinculadas também a itens (não só a ocorrências)? Fotos gerais do ambiente?
+- Ficha da edificação (ED: grupos A, C, R, E, V, P) — aguardando modelos.
+- Numeração fixa das ocorrências (anular em vez de excluir) — proposta para v0.2.
+- Teste em tablet real e publicação no GitHub Pages.

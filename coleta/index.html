@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamento de acessibilidade</title>
+<meta name="claude:search" content="Aplicativo de campo para levantamento de acessibilidade de laboratórios: ficha do laboratório com itens C/NC/NA/ND, ocorrências com fotos, entrevista e exportação em arquivo zip. Funciona sem internet no tablet.">
+<meta name="theme-color" content="#c8371e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pn:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#6b655e,#a39c93);--ln:light-dark(#d3cec7,#3a3531);--acc:#c8371e;--ok:light-dark(#1f6b3a,#5cc283);--nc:light-dark(#b3261e,#ff7a6b);--na:light-dark(#5b6670,#9fb0bd);--nd:light-dark(#8a5a00,#e3b04b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);font-size:16px;min-height:44px}
+textarea{min-height:64px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);padding:8px 14px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.ghost{background:transparent}
+.small{font-size:14px;color:var(--mut)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#141210;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;flex:1}
+header .back{background:transparent;color:#fff;border-color:#4a4540}
+#sv{font-size:13px;color:#bdb6ad}
+main{max-width:1000px;margin:0 auto;padding:16px}
+</style>
+<header>
+  <button class="back" id="bBack" hidden>‹ Visitas</button>
+  <h1 id="ttl">Levantamento de acessibilidade</h1>
+  <span id="sv"></span>
+</header>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:68px;z-index:4}
+.tabs button{flex:none;border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:700}
+.tabs .badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;margin-left:4px}
+</style>
+<nav class="tabs" id="tabs" hidden></nav>
+
+<main id="app"></main>
+
+<style>
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vis{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vis .t{flex:1}
+.vis h3{font-size:17px}
+.it{border-top:1px solid var(--ln);padding:12px 0}
+.it:first-of-type{border-top:0}
+.ih{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.ih .c{font-weight:700;width:56px;flex:none}
+.ih .n{flex:1 1 200px}
+.seg{display:flex;gap:4px;flex:none}
+.seg button{width:52px;padding:8px 0;font-weight:600}
+.seg button[aria-pressed=true][data-v=C]{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button[aria-pressed=true][data-v=NC]{background:var(--nc);border-color:var(--nc);color:#fff}
+.seg button[aria-pressed=true][data-v=NA]{background:var(--na);border-color:var(--na);color:#fff}
+.seg button[aria-pressed=true][data-v=ND]{background:var(--nd);border-color:var(--nd);color:#fff}
+.par{font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:8px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ex>*{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:4px 10px;border-radius:16px;background:var(--bg);border:1px solid var(--ln);font-size:14px;min-height:36px}
+.oc{border-left:4px solid var(--nc)}
+.oc .num{font-size:22px;font-weight:800;color:var(--nc)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph figure{margin:0;width:120px}
+.ph img{width:120px;height:120px;object-fit:cover;border-radius:8px;display:block}
+.ph figcaption{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.ph figcaption button{min-height:28px;padding:0 8px;font-size:12px}
+.err{color:var(--nc)}.wrn{color:var(--nd)}.okc{color:var(--ok)}
+.msg li{margin-bottom:6px}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:6px 0}
+.check input{width:22px;min-height:22px}
+dialog{border:0;border-radius:12px;padding:20px;max-width:440px;width:calc(100% - 32px);background:var(--pn);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+</style>
+
+<dialog id="dlg"><p id="dlgT"></p><div class="row" style="justify-content:flex-end"><button id="dlgN" class="ghost">Cancelar</button><button id="dlgY" class="pri">Confirmar</button></div></dialog>
+
+<script>
+{
+// ============ DADOS DA FICHA (Projeto 125/2026 – FUNPEC/UFRN) ============
+const VERSAO_FORM = 'ficha-laboratorio/0.1';
+const GRUPOS = [
+ {g:'T', nome:'Trajeto até o laboratório', itens:[
+  ['T-01','Rota acessível da entrada do edifício até a porta do laboratório',0,'Trajeto contínuo e sem barreiras. É NC se qualquer trecho usado tiver NC na ficha da edificação (grupos A, C, R, E, V ou P); citar os códigos. (6.1.1.2; 10.15.2)'],
+  ['T-02','Acesso ao pavimento do laboratório',0,'Fora do pavimento de acesso: servido por circulação vertical acessível em funcionamento (V-01 e V-02 da ficha da edificação). (6.3; 6.10.1.2; 10.15.2)'],
+  ['T-03','Trecho local de acesso (hall, antecâmara, corredor interno)',1,'Largura conforme C-07 e C-08; desníveis e soleiras conforme C-03 e C-04; sem obstáculos. Existente/reforma: mudança de direção de 90° com deslocamento em circulação de 0,90 m (Figura 8a). (4.3.2; 4.3.5; 6.3.4; 6.11.1)'],
+  ['T-04','Ligação entre os ambientes do laboratório',0,'Sala principal, salas de apoio e almoxarifado interligados sem degraus nem desníveis acima de 5 mm sem tratamento. (6.1.1.2; 6.3.4.1)']]},
+ {g:'P', nome:'Portas do laboratório', itens:[
+  ['P-01','Vão livre da porta',0,'Com a porta aberta: ≥ 0,80 m de largura e ≥ 2,10 m de altura (tolerância de −20 mm); em porta de duas folhas, uma delas ≥ 0,80 m; vale também para portas de correr e sanfonadas. (6.11.2.4)'],
+  ['P-02','Maçaneta e abertura',0,'Maçaneta tipo alavanca entre 0,80 m e 1,10 m; abertura com um único movimento; força de acionamento ≤ 36 N. (4.6.6.1; 6.11.2.5; 6.11.2.6)'],
+  ['P-03','Espaço livre junto à porta',1,'Deslocamento frontal: 0,60 m ao lado da maçaneta quando abre contra o usuário, 0,30 m quando abre a favor; deslocamento lateral: 0,60 m de cada lado. Existente/reforma: se impraticável, abertura e fechamento automatizados (botoeira ou sensor). (6.11.2.2; 6.11.2.3)'],
+  ['P-04','Portas em sequência (antecâmaras)',0,'Espaço para giro de 360° entre as portas, além da área de varredura e dos 0,60 m junto à maçaneta. (6.11.2.1)'],
+  ['P-05','Portas e paredes de vidro',0,'Faixa visual contínua ≥ 50 mm entre 0,90 m e 1,00 m do piso; porta envidraçada emoldurada por faixa ≥ 50 mm. (6.11.2.13)']]},
+ {g:'L', nome:'Interior do laboratório e mobiliário', itens:[
+  ['L-01','Circulação entre bancadas e móveis',0,'Faixa livre ≥ 0,90 m para deslocamento em linha reta de cadeira de rodas. (4.3.1)'],
+  ['L-02','Área de manobra',1,'Pelo menos uma área livre para giro de 180° (1,50 m × 1,20 m) ou 360° (Ø 1,50 m). Existente/reforma: mudança de direção de 90° com deslocamento em circulação de 0,90 m (Figura 8a). (4.3.4; 4.3.5)'],
+  ['L-03','Posto de trabalho acessível',0,'Pelo menos uma bancada ou mesa acessível, identificada e situada em rota acessível. (9.3.1.1; 10.15.5)'],
+  ['L-04','Altura do tampo',0,'Entre 0,75 m e 0,85 m do piso. (4.6.3; 9.3.1.3)'],
+  ['L-05','Espaço livre sob o tampo',0,'Altura livre ≥ 0,73 m, profundidade livre ≥ 0,50 m e largura livre ≥ 0,80 m; tampo com largura ≥ 0,90 m, no sentido da aproximação – figura 135 b (bancada de alvenaria com base fechada = NC). (9.3.1.3; 9.3.1.4)'],
+  ['L-06','Aproximação ao posto acessível',0,'Módulo de referência (0,80 m × 1,20 m) para aproximação frontal e circulação adjacente com giro de 180°. (9.3.1.2)'],
+  ['L-07','Alcance sobre a superfície de trabalho',0,'Equipamentos de uso prolongado ao alcance de 0,35 m × 0,25 m; uso sem precisão, 1,00 m × 0,40 m; uso eventual, 1,50 m × 0,50 m. (4.6.3)'],
+  ['L-08','Interruptores, tomadas e comandos (incl. capelas e equip. fixos)',0,'Alturas da Figura 26, na faixa entre 0,40 m e 1,20 m conforme o tipo de comando; acionamento por pressão ou alavanca. Ver nota N3. (4.6.7; 4.6.9)'],
+  ['L-09','Pia ou cuba de laboratório',0,'Pelo menos uma com aproximação frontal de cadeira de rodas: superfície entre 0,78 m e 0,80 m e espaço livre inferior conforme a Figura 99 (por analogia ao lavatório). Ver nota N4. (7.5 e; Fig. 99)'],
+  ['L-10','Lousa ou quadro',0,'Borda inferior ≤ 0,90 m do piso, com área de aproximação lateral e manobra. (10.15.7)'],
+  ['L-11','Chuveiro de emergência e lava-olhos',0,'Acesso livre de obstáculos e acionamento ao alcance de pessoa sentada. Ver nota N5. (Complementar – ANSI/ISEA Z358.1)']]},
+ {g:'B', nome:'Sanitário que atende o laboratório', itens:[
+  ['B-01','Sanitário acessível que atende o laboratório',1,'Existe sanitário acessível com entrada independente, alcançável por rota acessível a partir do laboratório, de preferência no mesmo pavimento, a até 50 m (recomendado). Registrar o sanitário (SA-) e a distância. Existente/reforma: em edificação de uso coletivo com até 2 pavimentos e ≤ 150 m² por pavimento, o sanitário acessível pode ficar em um único pavimento. (7.3.1; 7.3.2; 7.4.2; 7.4.3.3; 10.15.2)']]},
+ {g:'S', nome:'Identificação do laboratório', itens:[
+  ['S-01','Identificação visual do laboratório',0,'Placa centralizada na porta ou na parede adjacente, na faixa entre 1,20 m e 1,60 m. (5.4.1 a, b)'],
+  ['S-02','Informação tátil da porta',0,'Texto em relevo e Braille na parede adjacente ou no batente (nunca na folha da porta). (5.4.1 b)']]}
+];
+const ITENS = GRUPOS.flatMap(g => g.itens.map(i => ({cod:i[0], nome:i[1], flex:!!i[2], par:i[3]})));
+const ITEM = Object.fromEntries(ITENS.map(i => [i.cod, i]));
+const PERGUNTAS = [
+ 'Há hoje, ou houve recentemente, usuário com deficiência ou mobilidade reduzida no laboratório (estudante, servidor, visitante)? Que dificuldades relatou?',
+ 'Quais atividades exigem trabalho sentado por longo período, e em qual bancada?',
+ 'Algum equipamento fixo ou de grande porte não pode ser deslocado numa eventual reforma do layout?',
+ 'O elevador ou a plataforma do prédio costuma ficar inoperante? Com que frequência?',
+ 'Há obra ou reforma prevista para o edifício ou para o laboratório?',
+ 'Outras observações sobre o espaço físico'];
+const USOS = ['Ensino','Pesquisa','Extensão','Prestação de serviços'];
+
+// ============ ARMAZENAMENTO (IndexedDB) ============
+let db;
+const abrirDB = () => new Promise((ok, err) => {
+  const r = indexedDB.open('levantamento', 1);
+  r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('visitas', {keyPath:'id'}); d.createObjectStore('fotos', {keyPath:'id'}); d.createObjectStore('cfg'); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error);
+});
+const tx = (st, modo, fn) => new Promise((ok, err) => { const t = db.transaction(st, modo); const r = fn(t.objectStore(st)); t.oncomplete = () => ok(r && r.result); t.onerror = () => err(t.error); });
+const dbAll = st => tx(st, 'readonly', s => s.getAll());
+const dbGet = (st, k) => tx(st, 'readonly', s => s.get(k));
+const dbPut = (st, v, k) => tx(st, 'readwrite', s => k === undefined ? s.put(v) : s.put(v, k));
+const dbDel = (st, k) => tx(st, 'readwrite', s => s.delete(k));
+
+// ============ UTILITÁRIOS ============
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const agora = () => { const d = new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const curto = s => String(s || '').replace(/[^A-Za-z0-9]/g, '');
+const prefixo = v => `${curto(v.id_.ed) || 'ED'}-${curto(v.id_.lb) || 'LB'}`;
+function confirmar(txt, sim = 'Confirmar') {
+  return new Promise(ok => { const d = $('dlg'); $('dlgT').textContent = txt; $('dlgY').textContent = sim;
+    $('dlgY').onclick = () => { d.close(); ok(true); }; $('dlgN').onclick = () => { d.close(); ok(false); }; d.showModal(); });
+}
+function avisar(txt) { return new Promise(ok => { const d = $('dlg'); $('dlgT').textContent = txt; $('dlgY').textContent = 'OK'; $('dlgN').hidden = true;
+  $('dlgY').onclick = () => { d.close(); $('dlgN').hidden = false; ok(); }; d.showModal(); }); }
+
+function novaVisita() {
+  return { id: uid(), versao: VERSAO_FORM, criada: new Date().toISOString(), atualizada: null, exportada: null,
+    id_: { ed:'', edNome:'', lb:'', nome:'', resp:'', projetos:'', pav:'', ambientes:'', data:hoje(), ini:agora(), fim:'',
+           equipe:[], acomp:'', uso:[], usuarios:'', planta:'' },
+    itens: Object.fromEntries(ITENS.map(i => [i.cod, {sit:'', obs:'', flex:false}])),
+    sa: '', ocorrencias: [], fotoSeq: 0, plantaFotos: [],
+    ent: { nome:'', data:hoje(), resp:PERGUNTAS.map(() => ''), obs:'' } };
+}
+
+// ============ ESTADO E SALVAMENTO ============
+let V = null, aba = 'id', tSave;
+function salvar() {
+  clearTimeout(tSave); $('sv').textContent = 'salvando…';
+  tSave = setTimeout(async () => { V.atualizada = new Date().toISOString(); await dbPut('visitas', V); $('sv').textContent = 'salvo ' + agora(); }, 400);
+}
+
+// ============ FOTOS ============
+async function reduzir(file) {
+  const bmp = await createImageBitmap(file, {imageOrientation:'from-image'});
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.82));
+}
+async function addFotos(files, destino) {
+  for (const f of files) {
+    const blob = await reduzir(f);
+    V.fotoSeq++; const nome = `${prefixo(V)}_F${String(V.fotoSeq).padStart(2,'0')}.jpg`;
+    const id = uid(); await dbPut('fotos', {id, visita:V.id, blob});
+    destino.push({id, nome});
+  }
+  salvar(); render();
+}
+const urls = {};
+async function urlFoto(id) { if (!urls[id]) { const r = await dbGet('fotos', id); urls[id] = r ? URL.createObjectURL(r.blob) : ''; } return urls[id]; }
+async function carregarMiniaturas() { for (const img of document.querySelectorAll('img[data-f]')) img.src = await urlFoto(img.dataset.f); }
+const galeria = (lista, chave) => `<div class="ph">${lista.map((f,i) => `<figure><img data-f="${f.id}" alt="${esc(f.nome)}"><figcaption>${esc(f.nome.replace('.jpg','').split('_').pop())}<button data-rmf="${chave}:${i}">remover</button></figcaption></figure>`).join('')}</div>`;
+
+// ============ TELAS ============
+async function telaInicial() {
+  V = null; $('bBack').hidden = true; $('tabs').hidden = true; $('ttl').textContent = 'Levantamento de acessibilidade'; $('sv').textContent = '';
+  const vs = (await dbAll('visitas')).sort((a,b) => (b.atualizada||b.criada).localeCompare(a.atualizada||a.criada));
+  $('app').innerHTML = `<div class="row" style="margin-bottom:12px"><button class="pri" id="bNova">+ Nova visita a laboratório</button></div>` +
+    (vs.length ? vs.map(v => { const p = pendencias(v); return `<div class="card vis"><div class="t"><h3>${esc(v.id_.ed||'ED-?')} · ${esc(v.id_.lb||'LB-?')} — ${esc(v.id_.nome||'(sem nome)')}</h3>
+      <div class="small">${esc(v.id_.data)} · ${v.ocorrencias.length} ocorrência(s) · ${p.erros.length ? `<span class="err">${p.erros.length} pendência(s)</span>` : '<span class="okc">completa</span>'} · ${v.exportada ? 'exportada ' + esc(v.exportada.slice(0,10)) : '<b>não exportada</b>'}</div></div>
+      <button data-abrir="${v.id}">Abrir</button><button data-exp="${v.id}">Exportar</button><button class="ghost" data-del="${v.id}">Excluir</button></div>`; }).join('')
+     : `<div class="empty">Nenhuma visita registrada neste tablet.<br>Toque em “Nova visita” para começar.</div>`) +
+    `<p class="small">Os dados ficam apenas neste tablet até serem exportados. Exporte ao fim de cada visita e envie o arquivo para a pasta “Visitas Realizadas” no Drive.</p>`;
+}
+
+function abas() {
+  const p = pendencias(V);
+  const t = [['id','Identificação'],['it','Itens'],['oc','Ocorrências',V.ocorrencias.length],['en','Entrevista'],['vf','Verificar e exportar',p.erros.length]];
+  $('tabs').innerHTML = t.map(([k,n,b]) => `<button data-aba="${k}" aria-selected="${aba===k}">${n}${b ? `<span class="badge">${b}</span>` : ''}</button>`).join('');
+}
+
+function render() {
+  if (!V) return telaInicial();
+  $('bBack').hidden = false; $('tabs').hidden = false;
+  $('ttl').textContent = `${V.id_.ed||'ED-?'} · ${V.id_.lb||'LB-?'} ${V.id_.nome ? '— ' + V.id_.nome : ''}`;
+  abas();
+  const y = scrollY;
+  $('app').innerHTML = ({id:telaId, it:telaItens, oc:telaOcs, en:telaEnt, vf:telaVerif})[aba]();
+  carregarMiniaturas(); scrollTo(0, y);
+}
+
+const campo = (k, rot, tipo='text', ph='') => `<div><label for="f_${k}">${rot}</label>${tipo==='area' ? `<textarea id="f_${k}" data-id="${k}" placeholder="${ph}">${esc(V.id_[k])}</textarea>` : `<input id="f_${k}" data-id="${k}" type="${tipo}" value="${esc(V.id_[k])}" placeholder="${ph}">`}</div>`;
+
+function telaId() {
+  return `<div class="card"><h2>Identificação do laboratório</h2><div class="grid">
+    ${campo('ed','Ficha da edificação vinculada','text','ED-1')}${campo('edNome','Edificação e campus','text','Núcleo de Tecnologia Industrial – NTI')}
+    ${campo('lb','Ficha do laboratório nº','text','LB-1')}${campo('nome','Laboratório (nome e sigla)')}
+    ${campo('resp','Professor responsável')}${campo('projetos','Projeto(s) desenvolvido(s) no espaço')}
+    ${campo('pav','Pavimento e localização no prédio')}${campo('ambientes','Ambientes que compõem o laboratório')}
+    ${campo('data','Data','date')}<div class="grid" style="gap:0 8px">${campo('ini','Início','time')}${campo('fim','Fim','time')}</div>
+    ${campo('acomp','Pessoa que acompanhou (nome, função, contato)')}${campo('usuarios','Nº aproximado de usuários')}
+  </div>
+  <label>Uso</label><div class="row">${USOS.map(u => `<label class="check"><input type="checkbox" data-uso="${u}" ${V.id_.uso.includes(u)?'checked':''}>${u}</label>`).join('')}</div>
+  <label>Planta anexada</label><div class="row">${['Planta oficial','Croqui'].map(u => `<label class="check"><input type="radio" name="planta" data-planta="${u}" ${V.id_.planta===u?'checked':''}>${u}</label>`).join('')}</div>
+  <label>Foto da planta ou croqui com as ocorrências numeradas</label>${galeria(V.plantaFotos,'planta')}
+  <label class="small"><input type="file" accept="image/*" capture="environment" multiple data-addf="planta" style="min-height:44px"></label></div>
+  <div class="card"><h2>Equipe</h2><p class="small">Mínimo de duas pessoas. Todos os componentes respondem pelo levantamento.</p>
+   <div class="chips">${V.id_.equipe.map((n,i) => `<button class="chip" data-rmeq="${i}">${esc(n)} ✕</button>`).join('') || '<span class="small err">Nenhum membro informado</span>'}</div>
+   <div class="row" style="margin-top:8px"><input id="eqNome" list="eqLista" placeholder="Nome do membro da equipe" style="flex:1 1 220px"><datalist id="eqLista"></datalist><button id="bEq">Adicionar</button></div>
+   <div class="chips" id="eqSug"></div></div>`;
+}
+
+function telaItens() {
+  return GRUPOS.map(g => `<div class="card"><h2>${g.g} — ${g.nome}</h2>${g.itens.map(([cod]) => {
+    const i = ITEM[cod], r = V.itens[cod], nOc = V.ocorrencias.filter(o => o.cod === cod).length;
+    return `<div class="it" id="it_${cod}"><div class="ih"><span class="c">${cod}${i.flex?'*':''}</span><span class="n">${esc(i.nome)}</span>
+      <div class="seg">${['C','NC','NA','ND'].map(s => `<button data-sit="${cod}" data-v="${s}" aria-pressed="${r.sit===s}">${s}</button>`).join('')}</div></div>
+      <details><summary class="small">Parâmetro de referência</summary><div class="par">${esc(i.par)}</div></details>
+      ${cod==='B-01' ? `<div class="ex"><input data-sa placeholder="Sanitário(s) que atendem: SA-1, SA-2… e distância" value="${esc(V.sa)}"></div>` : ''}
+      <div class="ex"><input data-obs="${cod}" placeholder="${r.sit==='ND'?'Motivo de não determinado (obrigatório)':'Observação'}" value="${esc(r.obs)}"></div>
+      ${r.sit==='NC' ? `<div class="row" style="margin-top:8px">${i.flex ? `<label class="check"><input type="checkbox" data-flex="${cod}" ${r.flex?'checked':''}>Flexibilização possível (nota N7)</label>` : ''}
+        <span class="${nOc?'okc':'err'}">${nOc} ocorrência(s)</span><button data-novaoc="${cod}">+ Ocorrência ${cod}</button></div>` : ''}</div>`;
+  }).join('')}</div>`).join('');
+}
+
+function telaOcs() {
+  const ops = ITENS.map(i => `<option value="${i.cod}">${i.cod} – ${esc(i.nome)}</option>`).join('');
+  return `<div class="row" style="margin-bottom:12px"><button class="pri" data-novaoc="">+ Nova ocorrência</button><span class="small">A numeração é automática e é a que vai circulada na planta.</span></div>` +
+   (V.ocorrencias.map((o,k) => `<div class="card oc"><div class="row"><span class="num">${k+1}</span>
+      <select data-oc="${k}:cod" style="flex:1 1 260px"><option value="">Código do item…</option>${ops.replace(`value="${o.cod}"`, `value="${o.cod}" selected`)}</select>
+      <button class="ghost" data-rmoc="${k}">Excluir</button></div><div class="grid">
+      <div><label>Local (ambiente / elemento)</label><input data-oc="${k}:local" value="${esc(o.local)}"></div>
+      <div><label>Valor medido ou descrição</label><input data-oc="${k}:valor" value="${esc(o.valor)}"></div></div>
+      <label>Observação / prioridade</label><textarea data-oc="${k}:obs">${esc(o.obs)}</textarea>
+      <label>Fotos</label>${galeria(o.fotos,'oc'+k)}<input type="file" accept="image/*" capture="environment" multiple data-addf="oc${k}"></div>`).join('')
+    || `<div class="empty">Nenhuma ocorrência. Ocorrências são criadas aqui ou pelo botão que aparece em cada item marcado NC.</div>`);
+}
+
+function telaEnt() {
+  const e = V.ent;
+  return `<div class="card"><h2>Entrevista com o responsável</h2><div class="grid">
+    <div><label>Entrevistado (nome, função, contato)</label><input data-ent="nome" value="${esc(e.nome)}"></div>
+    <div><label>Data</label><input type="date" data-ent="data" value="${esc(e.data)}"></div></div>
+    ${PERGUNTAS.map((p,i) => `<label>${i+1}. ${esc(p)}</label><textarea data-entr="${i}">${esc(e.resp[i])}</textarea>`).join('')}
+    <label>Observações gerais da equipe</label><textarea data-ent="obs">${esc(e.obs)}</textarea></div>`;
+}
+
+// ============ VERIFICAÇÃO ============
+function pendencias(v) {
+  const erros = [], avisos = [];
+  const I = v.id_;
+  if (!I.ed) erros.push('Identificação: ficha da edificação vinculada (ED-) não informada.');
+  if (!I.lb) erros.push('Identificação: número da ficha do laboratório (LB-) não informado.');
+  if (!I.nome) erros.push('Identificação: nome do laboratório não informado.');
+  if (!I.data) erros.push('Identificação: data não informada.');
+  if (I.equipe.length < 2) erros.push(`Equipe: ${I.equipe.length} membro(s); mínimo de 2.`);
+  if (!I.fim) avisos.push('Identificação: horário de término não informado.');
+  if (!I.uso.length) avisos.push('Identificação: uso do laboratório não marcado.');
+  if (!v.plantaFotos.length) avisos.push('Planta ou croqui não fotografado.');
+  for (const i of ITENS) {
+    const r = v.itens[i.cod];
+    if (!r.sit) erros.push(`${i.cod}: situação não marcada.`);
+    if (r.sit === 'ND' && !r.obs.trim()) erros.push(`${i.cod}: ND sem o motivo na observação.`);
+    if (r.sit === 'NC' && !v.ocorrencias.some(o => o.cod === i.cod)) erros.push(`${i.cod}: marcado NC sem ocorrência registrada.`);
+  }
+  if (v.itens['B-01'].sit && v.itens['B-01'].sit !== 'NA' && !v.sa.trim()) avisos.push('B-01: sanitário (SA-) não indicado.');
+  v.ocorrencias.forEach((o,k) => {
+    const n = k + 1;
+    if (!o.cod) erros.push(`Ocorrência ${n}: código do item não informado.`);
+    else if (v.itens[o.cod] && v.itens[o.cod].sit !== 'NC') erros.push(`Ocorrência ${n}: o item ${o.cod} não está marcado NC.`);
+    if (!o.local.trim()) erros.push(`Ocorrência ${n}: local não informado.`);
+    if (!o.valor.trim()) avisos.push(`Ocorrência ${n}: sem valor medido ou descrição.`);
+    if (!o.fotos.length) avisos.push(`Ocorrência ${n}: sem foto.`);
+  });
+  if (!v.ent.nome.trim()) avisos.push('Entrevista: entrevistado não informado.');
+  if (v.ent.resp.some(r => !r.trim())) avisos.push(`Entrevista: ${v.ent.resp.filter(r => !r.trim()).length} pergunta(s) sem resposta.`);
+  return {erros, avisos};
+}
+
+function telaVerif() {
+  const {erros, avisos} = pendencias(V);
+  const cont = s => Object.values(V.itens).filter(r => r.sit === s).length;
+  return `<div class="card"><h2>Resumo</h2><p>C ${cont('C')} · NC ${cont('NC')} · NA ${cont('NA')} · ND ${cont('ND')} · ${V.ocorrencias.length} ocorrência(s) · ${V.ocorrencias.reduce((a,o)=>a+o.fotos.length,0) + V.plantaFotos.length} foto(s)</p></div>
+   <div class="card"><h2 class="${erros.length?'err':'okc'}">${erros.length ? erros.length + ' pendência(s) obrigatória(s)' : 'Nenhuma pendência obrigatória'}</h2>
+     <ul class="msg">${erros.map(e => `<li class="err">${esc(e)}</li>`).join('')}</ul>
+     ${avisos.length ? `<h3 class="wrn" style="margin-top:12px">${avisos.length} aviso(s)</h3><ul class="msg">${avisos.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</div>
+   <div class="card"><h2>Exportar</h2><p class="small">Gera um arquivo .zip com dados.json, itens.csv, ocorrencias.csv e a pasta fotos/. No Android, escolha “Drive” na tela de compartilhamento e salve na pasta “Visitas Realizadas”.</p>
+     <button class="pri" data-exp="${V.id}">${erros.length ? 'Exportar mesmo com pendências' : 'Exportar visita'}</button>
+     ${V.exportada ? `<p class="small">Última exportação: ${esc(V.exportada.replace('T',' ').slice(0,16))}</p>` : ''}</div>`;
+}
+
+// ============ EXPORTAÇÃO (ZIP sem compressão) ============
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(arqs) {
+  const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear()-1980) << 9) | ((d.getMonth()+1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const {nome, dados} of arqs) {
+    const n = enc.encode(nome), crc = crc32(dados), h = new DataView(new ArrayBuffer(30));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,crc,4],[18,dados.length,4],[22,dados.length,4],[26,n.length,2],[28,0,2]].forEach(([o,v,s]) => s===4 ? h.setUint32(o,v,true) : h.setUint16(o,v,true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,crc,4],[20,dados.length,4],[24,dados.length,4],[28,n.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s]) => s===4 ? c.setUint32(o,v,true) : c.setUint16(o,v,true));
+    partes.push(h, n, dados); central.push(c, n); off += 30 + n.length + dados.length;
+  }
+  const tam = central.reduce((a,x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  [[0,0x06054b50,4],[8,arqs.length,2],[10,arqs.length,2],[12,tam,4],[16,off,4]].forEach(([o,v,s]) => s===4 ? e.setUint32(o,v,true) : e.setUint16(o,v,true));
+  return new Blob([...partes, ...central, e], {type:'application/zip'});
+}
+const csvCel = s => `"${String(s ?? '').replace(/"/g,'""')}"`;
+const csv = linhas => '\uFEFF' + linhas.map(l => l.map(csvCel).join(';')).join('\r\n');
+
+async function exportar(id) {
+  const v = await dbGet('visitas', id), p = pendencias(v);
+  if (p.erros.length && !(await confirmar(`Esta visita tem ${p.erros.length} pendência(s) obrigatória(s). Exportar assim mesmo? As pendências vão registradas no arquivo.`, 'Exportar'))) return;
+  const enc = new TextEncoder(), arqs = [];
+  const fotoArqs = async lista => { for (const f of lista) { const r = await dbGet('fotos', f.id); if (r) arqs.push({nome:'fotos/' + f.nome, dados:new Uint8Array(await r.blob.arrayBuffer())}); } };
+  await fotoArqs(v.plantaFotos); for (const o of v.ocorrencias) await fotoArqs(o.fotos);
+  const dados = { formulario: v.versao, exportado: new Date().toISOString(), visita_id: v.id,
+    identificacao: v.id_, sanitarios: v.sa,
+    itens: ITENS.map(i => ({codigo:i.cod, item:i.nome, situacao:v.itens[i.cod].sit, observacao:v.itens[i.cod].obs, flexibilizacao_possivel:v.itens[i.cod].flex})),
+    ocorrencias: v.ocorrencias.map((o,k) => ({numero:k+1, codigo:o.cod, local:o.local, valor:o.valor, observacao:o.obs, fotos:o.fotos.map(f => f.nome)})),
+    planta_fotos: v.plantaFotos.map(f => f.nome), entrevista: {entrevistado:v.ent.nome, data:v.ent.data, respostas:PERGUNTAS.map((q,i) => ({pergunta:q, resposta:v.ent.resp[i]})), observacoes_equipe:v.ent.obs},
+    pendencias: p };
+  arqs.unshift(
+    {nome:'dados.json', dados:enc.encode(JSON.stringify(dados, null, 2))},
+    {nome:'itens.csv', dados:enc.encode(csv([['Ficha','Código','Item','Situação','Observação','Flexibilização possível'], ...dados.itens.map(i => [v.id_.lb, i.codigo, i.item, i.situacao, i.observacao, i.flexibilizacao_possivel?'sim':''])]))},
+    {nome:'ocorrencias.csv', dados:enc.encode(csv([['Ficha','Nº','Código','Local','Valor medido ou descrição','Observação','Fotos'], ...dados.ocorrencias.map(o => [v.id_.lb, o.numero, o.codigo, o.local, o.valor, o.observacao, o.fotos.join(', ')])]))});
+  const nome = `${prefixo(v)}_${v.id_.data || hoje()}.zip`, blob = zip(arqs), file = new File([blob], nome, {type:'application/zip'});
+  let ok = false;
+  try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:nome}); ok = true; } } catch (e) { if (e.name === 'AbortError') return; }
+  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+  v.exportada = new Date().toISOString(); await dbPut('visitas', v); if (V && V.id === id) V.exportada = v.exportada;
+  await avisar(`Arquivo ${nome} gerado (${(blob.size/1048576).toFixed(1)} MB). Confira se foi salvo no Drive antes de apagar a visita do tablet.`);
+  render();
+}
+
+// ============ EVENTOS ============
+function novaOc(cod) { V.ocorrencias.push({cod, local:'', valor:'', obs:'', fotos:[]}); salvar(); aba = 'oc'; render();
+  requestAnimationFrame(() => { const c = document.querySelectorAll('.oc'); c[c.length-1]?.scrollIntoView({block:'center'}); }); }
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'bNova') { V = novaVisita(); aba = 'id'; await dbPut('visitas', V); render(); }
+  else if (b.id === 'bBack') { aba = 'id'; telaInicial(); }
+  else if (d.abrir) { V = await dbGet('visitas', d.abrir); aba = 'id'; render(); }
+  else if (d.exp) { if (V) { clearTimeout(tSave); await dbPut('visitas', V); } exportar(d.exp); }
+  else if (d.del) { const v = await dbGet('visitas', d.del);
+    if (await confirmar(`Excluir ${v.id_.ed} · ${v.id_.lb} ${v.id_.nome} e todas as fotos deste tablet? ${v.exportada ? '' : 'ATENÇÃO: esta visita nunca foi exportada.'}`, 'Excluir')) {
+      for (const f of [...v.plantaFotos, ...v.ocorrencias.flatMap(o => o.fotos)]) await dbDel('fotos', f.id);
+      await dbDel('visitas', d.del); telaInicial(); } }
+  else if (d.aba) { aba = d.aba; scrollTo(0,0); render(); }
+  else if (d.sit) { const r = V.itens[d.sit]; r.sit = r.sit === d.v ? '' : d.v; if (r.sit !== 'NC') r.flex = false; salvar(); render(); }
+  else if (d.novaoc !== undefined) novaOc(d.novaoc);
+  else if (d.rmoc) { const k = +d.rmoc, o = V.ocorrencias[k];
+    if (await confirmar(`Excluir a ocorrência ${k+1}${o.fotos.length ? ` e ${o.fotos.length} foto(s)` : ''}? As ocorrências seguintes serão renumeradas; confira a planta.`, 'Excluir')) {
+      for (const f of o.fotos) await dbDel('fotos', f.id); V.ocorrencias.splice(k,1); salvar(); render(); } }
+  else if (d.rmf) { const [ch, i] = d.rmf.split(':'), lista = ch === 'planta' ? V.plantaFotos : V.ocorrencias[+ch.slice(2)].fotos;
+    if (await confirmar(`Remover a foto ${lista[+i].nome}?`, 'Remover')) { await dbDel('fotos', lista[+i].id); lista.splice(+i,1); salvar(); render(); } }
+  else if (b.id === 'bEq') addEq($('eqNome').value);
+  else if (d.sug) addEq(d.sug);
+  else if (d.rmeq) { V.id_.equipe.splice(+d.rmeq,1); salvar(); render(); }
+});
+
+async function addEq(nome) {
+  nome = nome.trim(); if (!nome || V.id_.equipe.includes(nome)) return;
+  V.id_.equipe.push(nome); salvar();
+  const ros = (await dbGet('cfg','equipe')) || []; if (!ros.includes(nome)) { ros.push(nome); ros.sort(); await dbPut('cfg', ros, 'equipe'); }
+  render();
+}
+
+document.addEventListener('input', e => {
+  const t = e.target, d = t.dataset;
+  if (!V) return;
+  if (d.id) V.id_[d.id] = t.value;
+  else if (d.uso) V.id_.uso = USOS.filter(u => document.querySelector(`[data-uso="${u}"]`).checked);
+  else if (d.planta) V.id_.planta = d.planta;
+  else if (d.obs) V.itens[d.obs].obs = t.value;
+  else if (d.flex) V.itens[d.flex].flex = t.checked;
+  else if (d.sa !== undefined) V.sa = t.value;
+  else if (d.oc) { const [k, f] = d.oc.split(':'); V.ocorrencias[+k][f] = t.value; }
+  else if (d.ent) V.ent[d.ent] = t.value;
+  else if (d.entr) V.ent.resp[+d.entr] = t.value;
+  else return;
+  salvar();
+  if (d.id === 'ed' || d.id === 'lb' || d.id === 'nome') $('ttl').textContent = `${V.id_.ed||'ED-?'} · ${V.id_.lb||'LB-?'} ${V.id_.nome ? '— ' + V.id_.nome : ''}`;
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.addf && t.files.length) { const ch = t.dataset.addf; addFotos([...t.files], ch === 'planta' ? V.plantaFotos : V.ocorrencias[+ch.slice(2)].fotos); }
+  else if (t.dataset.oc && t.tagName === 'SELECT') render();
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'eqNome' && e.key === 'Enter') addEq(e.target.value); });
+document.addEventListener('focusin', async e => {
+  if (e.target.id !== 'eqNome') return;
+  const ros = (await dbGet('cfg','equipe')) || [];
+  $('eqLista').innerHTML = ros.map(n => `<option value="${esc(n)}">`).join('');
+  $('eqSug').innerHTML = ros.filter(n => !V.id_.equipe.includes(n)).map(n => `<button class="chip" data-sug="${esc(n)}">+ ${esc(n)}</button>`).join('');
+});
+
+// ============ INÍCIO ============
+(async () => {
+  try { db = await abrirDB(); } catch (e) { $('app').innerHTML = '<div class="empty err">Este navegador não permite guardar dados. Abra o app no Chrome.</div>'; return; }
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js'); } catch (e) {}
+  telaInicial();
+})();
+}
+</script>
+</body>
+</html>
