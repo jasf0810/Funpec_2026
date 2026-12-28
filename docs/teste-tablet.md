@@ -39,12 +39,19 @@ Para cada passo marque OK, FALHOU ou OBS e escreva o que viu.
 4. Deixe o app em segundo plano por alguns minutos, volte. Os dados continuam lá?
 
 ## 5. Verificar e exportar
+
+### 5A. Sem internet (modo avião)
 1. Aba "Verificar e exportar". As pendências e avisos aparecem de forma compreensível?
 2. Exporte com pendências (deixe algo faltando de propósito). Permite exportar?
-3. Corrija e exporte de novo. Aparece a tela de compartilhamento do Android?
-4. Escolha "Drive" e salve na pasta de testes (não use "Visitas Realizadas"). Funcionou?
-5. Se não compartilhar, o download alternativo funciona? Onde o arquivo foi parar?
-6. Nome do arquivo esperado: ED1-LB1_AAAA-MM-DD.zip.
+3. Corrija e exporte de novo, ainda sem internet. O arquivo é gerado? Abriu a tela de compartilhamento ou baixou direto?
+4. Anote onde o arquivo ficou (por exemplo, pasta Downloads) e o nome. Esperado: ED1-LB1_AAAA-MM-DD.zip.
+5. Reabra o app. A visita aparece como "exportada"?
+
+### 5B. Com internet
+1. Ligue o Wi-Fi e exporte de novo. Aparece a tela de compartilhamento do Android com a opção "Drive"?
+2. Escolha "Drive" e salve na pasta de testes (não use "Visitas Realizadas"). Funcionou?
+3. Alternativa: envie ao Drive o .zip gerado em 5A, pelo app Drive ou pelo navegador. Funcionou?
+4. Se não compartilhar, o download alternativo funciona? Onde o arquivo foi parar?
 
 ## 6. Conferência do .zip (no computador)
 1. Baixe o .zip do Drive e abra.
