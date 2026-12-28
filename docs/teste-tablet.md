@@ -12,7 +12,7 @@ Para cada passo marque OK, FALHOU ou OBS e escreva o que viu.
 ## 1. Instalação (com internet)
 1. No Chrome do tablet, abra o endereço. A página inicial carrega? 
 2. Toque em "Abrir o formulário". O app abre?
-3. Menu ⋮ → "Adicionar à tela inicial" ou "Instalar app". A opção aparece?
+3. **Só agora**, já dentro do formulário (endereço terminado em `/coleta/`), abra o menu ⋮ → "Instalar app" (ou "Instalar e criar atalho" / "Adicionar à tela inicial"). A opção aparece? Na página inicial a instalação não funciona: ela não é o app.
 4. Abra pelo ícone criado. Abre em tela cheia, sem barra do navegador? O ícone e o nome estão corretos?
 5. Gire o tablet (retrato e paisagem). O layout continua utilizável?
 
