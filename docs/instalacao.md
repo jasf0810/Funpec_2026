@@ -25,9 +25,9 @@ As visitas já registradas no tablet não são apagadas pela atualização.
 
 A exportação funciona sem internet: o .zip é montado no próprio tablet. O que depende de internet é só o envio ao Drive.
 
-1. **Com internet:** em "Verificar e exportar", toque em "Exportar", escolha "Drive" e salve na pasta "Visitas Realizadas".
-2. **Sem internet:** exporte do mesmo jeito. O Drive não aparece como opção, e o arquivo fica salvo no tablet (normalmente na pasta Downloads, ou no destino que você escolher na tela de compartilhamento). Anote o nome do arquivo.
-3. **Quando houver internet:** envie o .zip ao Drive, pelo app Drive (botão +, Fazer upload) ou pelo compartilhamento de arquivos do Android, na pasta "Visitas Realizadas".
+1. Em "Verificar e exportar", toque em "Exportar". O app baixa o .zip para o tablet (normalmente na pasta Downloads, ou no destino escolhido no seletor do Chrome). Isso funciona com ou sem internet. Anote o nome do arquivo.
+2. O app não envia ao Drive: no teste em tablet, o Chrome não ofereceu o Drive na exportação (decisão D8).
+3. Com internet, abra o app Google Drive, toque em "+" e "Fazer upload", escolha o .zip e envie para a pasta "Visitas Realizadas".
 4. Só apague a visita do tablet depois de conferir o arquivo no Drive.
 
 ## 5. Testar no computador

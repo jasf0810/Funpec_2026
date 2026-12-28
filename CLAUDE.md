@@ -38,6 +38,10 @@ desses arquivos.
   como backup legível; (b) botão "Gerar PDF" via impressão do Chrome ("Salvar como PDF").
   Se a impressão falhar no app instalado no Android, gerar o PDF em JavaScript puro
   usando o mesmo layout.
+- D8 Entrega do .zip: o app baixa o arquivo para o tablet (download); a equipe envia
+  ao Drive depois, pelo app Drive, com internet. O app não depende do compartilhamento
+  do Android. Substitui o "navigator.share" da D3. O app não deve afirmar que o arquivo
+  foi salvo no Drive nem marcar a visita como exportada sem ter certeza do download.
 
 ## Convenções
 - HTML, CSS e JavaScript puros, sem build e sem dependências externas.
@@ -63,3 +67,4 @@ desses arquivos.
 - Ficha da edificação (ED: grupos A, C, R, E, V, P) — aguardando modelos.
 - Numeração fixa das ocorrências (anular em vez de excluir) — proposta para v0.2.
 - Teste em tablet real e publicação no GitHub Pages.
+- Ajustar o app à D8: mensagem pós-exportação e marcador "exportada" (ver achados em docs/teste-tablet.md).
