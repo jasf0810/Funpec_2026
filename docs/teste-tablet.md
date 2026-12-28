@@ -66,6 +66,15 @@ Só depois que eu publicar uma nova versão: abra o app com internet, feche, abr
 ## 8. Impressão (ligada à D7)
 No app instalado, tente a impressão do Chrome (menu ⋮ → Imprimir → Salvar como PDF) em qualquer tela. A opção existe no app instalado ou só no Chrome comum? 
 
+## Achados do teste (28/12/2026)
+
+### Exportação com internet: aviso incorreto e Drive ausente
+- **Observado:** com o tablet online, a tela de compartilhamento do Android não abriu e a opção Drive não apareceu. O Chrome mostrou só o seletor de salvamento (Downloads ou Cartão SD) e o arquivo foi baixado para transferência manual.
+- **Defeito:** mesmo cancelando o seletor de salvamento, o app mostra "Arquivo ... gerado ... Confira se foi salvo no Drive" e marca a visita como exportada. No download alternativo o app não tem como saber se o arquivo foi salvo, e a mensagem cita o Drive mesmo quando ele não foi usado. Risco: a equipe pode achar que a visita foi exportada sem ter o arquivo.
+- **Causa provável da falta do Drive (não confirmada):** o `navigator.share` com arquivo falhou e o app caiu em silêncio no download (só o cancelamento é tratado). Hipóteses: app Drive ausente ou sem login no tablet; prazo do toque (cerca de 5 s) vencido por causa das fotos e do .zip montados antes do compartilhamento; Chrome sem suporte a compartilhar arquivos. Falta verificar se o Drive está instalado e logado e se ele aparece ao compartilhar uma foto em outro app.
+- **Correção proposta (próxima fase, depende de aprovação):** botões separados "Compartilhar" e "Baixar .zip"; .zip montado antes do toque; mostrar o motivo quando o compartilhamento falhar; marcar "exportada" só com confirmação (compartilhamento concluído); no download, dizer apenas que o arquivo foi gerado e que a pasta de destino deve ser conferida.
+- **Contorno enquanto não for corrigido:** conferir sempre o arquivo na pasta de destino do tablet e enviar ao Drive manualmente; não confiar no marcador "exportada" nem na mensagem do app.
+
 ## Resultado
 Pontos que impedem o uso em campo: 
 
