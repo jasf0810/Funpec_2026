@@ -2,3 +2,6 @@
 *.zip
 *.jpg
 *.jpeg
+
+# Modelos de fichas de referência (não publicar)
+docs/referencias/
