@@ -76,6 +76,7 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .chip{padding:4px 10px;border-radius:16px;background:var(--bg);border:1px solid var(--ln);font-size:14px;min-height:36px}
 .oc{border-left:4px solid var(--nc)}
+.tgl{min-width:44px;padding:8px 10px}
 .oc .num{font-size:22px;font-weight:800;color:var(--nc)}
 .ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .ph figure{margin:0;width:120px}
@@ -285,13 +286,13 @@ function telaItens() {
 function telaOcs() {
   const ops = ITENS.map(i => `<option value="${i.cod}">${i.cod} – ${esc(i.nome)}</option>`).join('');
   return `<div class="row" style="margin-bottom:12px"><button class="pri" data-novaoc="">+ Nova ocorrência</button><span class="small">A numeração é automática e é a que vai circulada na planta.</span></div>` +
-   (V.ocorrencias.map((o,k) => `<div class="card oc"><div class="row"><span class="num">${k+1}</span>
+   (V.ocorrencias.map((o,k) => { const ab = secAberta['O_' + k] !== false; return `<div class="card oc"><div class="row"><button class="ghost tgl" data-tgoc="${k}" aria-expanded="${ab}" aria-label="${ab ? 'Recolher' : 'Expandir'} ocorrência ${k+1}">${ab ? '▾' : '▸'}</button><span class="num">${k+1}</span>
       <select data-oc="${k}:cod" style="flex:1 1 260px"><option value="">Código do item…</option>${ops.replace(`value="${o.cod}"`, `value="${o.cod}" selected`)}</select>
-      <button class="ghost" data-rmoc="${k}">Excluir</button></div><div class="grid">
+      <button class="ghost" data-rmoc="${k}">Excluir</button></div><div class="ocb" ${ab ? '' : 'hidden'}><div class="grid">
       <div><label>Local (ambiente / elemento)</label><input data-oc="${k}:local" value="${esc(o.local)}"></div>
       <div><label>Valor medido ou descrição</label><input data-oc="${k}:valor" value="${esc(o.valor)}"></div></div>
       <label>Observação / prioridade</label><textarea data-oc="${k}:obs">${esc(o.obs)}</textarea>
-      <label>Fotos</label>${galeria(o.fotos,'oc'+k)}<input type="file" accept="image/*" capture="environment" multiple data-addf="oc${k}"></div>`).join('')
+      <label>Fotos</label>${galeria(o.fotos,'oc'+k)}<input type="file" accept="image/*" capture="environment" multiple data-addf="oc${k}"></div></div>`; }).join('')
     || `<div class="empty">Nenhuma ocorrência. Ocorrências são criadas aqui ou pelo botão que aparece em cada item marcado NC.</div>`);
 }
 
@@ -408,10 +409,11 @@ document.addEventListener('click', async e => {
       await dbDel('visitas', d.del); telaInicial(); } }
   else if (d.aba) { aba = d.aba; scrollTo(0,0); render(); }
   else if (d.sit) { const r = V.itens[d.sit]; r.sit = r.sit === d.v ? '' : d.v; if (r.sit !== 'NC') r.flex = false; salvar(); render(); }
+  else if (d.tgoc !== undefined) { const k = 'O_' + d.tgoc; secAberta[k] = secAberta[k] === false; render(); }
   else if (d.novaoc !== undefined) novaOc(d.novaoc);
   else if (d.rmoc) { const k = +d.rmoc, o = V.ocorrencias[k];
     if (await confirmar(`Excluir a ocorrência ${k+1}${o.fotos.length ? ` e ${o.fotos.length} foto(s)` : ''}? As ocorrências seguintes serão renumeradas; confira a planta.`, 'Excluir')) {
-      for (const f of o.fotos) await dbDel('fotos', f.id); V.ocorrencias.splice(k,1); salvar(); render(); } }
+      for (const f of o.fotos) await dbDel('fotos', f.id); V.ocorrencias.splice(k,1); Object.keys(secAberta).filter(x => x.startsWith('O_')).forEach(x => delete secAberta[x]); salvar(); render(); } }
   else if (d.rmf) { const [ch, i] = d.rmf.split(':'), lista = ch === 'planta' ? V.plantaFotos : V.ocorrencias[+ch.slice(2)].fotos;
     if (await confirmar(`Remover a foto ${lista[+i].nome}?`, 'Remover')) { await dbDel('fotos', lista[+i].id); lista.splice(+i,1); salvar(); render(); } }
   else if (b.id === 'bEq') addEq($('eqNome').value);
