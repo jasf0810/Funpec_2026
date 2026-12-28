@@ -1,10 +1,10 @@
 // Service worker: guarda o app no tablet para funcionar sem internet.
 // Ao publicar nova versão do app, altere VERSAO para forçar a atualização.
-const VERSAO = 'levantamento-v0.1.3';
+const VERSAO = 'levantamento-v0.1.4';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

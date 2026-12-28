@@ -215,6 +215,7 @@ async function telaInicial() {
       <button data-abrir="${v.id}">Abrir</button><button data-exp="${v.id}">Exportar</button><button class="ghost" data-del="${v.id}">Excluir</button></div>`; }).join('')
      : `<div class="empty">Nenhuma visita registrada neste tablet.<br>Toque em “Nova visita” para começar.</div>`) +
     `<p class="small">Os dados ficam apenas neste tablet até o arquivo ser enviado ao Drive. Ao fim de cada visita, toque em Exportar (o arquivo .zip é baixado para o tablet) e, com internet, envie-o para a pasta “Visitas Realizadas” pelo app Drive.</p>`;
+  if (window.caches) caches.keys().then(ks => { const v = ks.find(k => k.startsWith('levantamento-')); if (v && !V) $('app').insertAdjacentHTML('beforeend', `<p class="small">Versão do app: ${esc(v.replace('levantamento-', ''))}</p>`); });
 }
 
 function abas() {
