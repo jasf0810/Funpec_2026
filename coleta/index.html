@@ -57,6 +57,8 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .vis{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .vis .t{flex:1}
 .vis h3{font-size:17px}
+.gsum{cursor:pointer;padding:6px 0}
+.gsum h2{display:inline;margin:0}
 .it{border-top:1px solid var(--ln);padding:12px 0}
 .it:first-of-type{border-top:0}
 .ih{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
@@ -252,24 +254,32 @@ function telaId() {
 }
 
 const NOTAS = [
- ['N3 – Alturas de comandos e controles (item L-08)', 'As alturas por tipo de comando constam apenas da Figura 26 (4.6.9). Elas foram conferidas na versão em PDF da norma, e o parâmetro do item L-08 remete à figura. Para capelas e equipamentos fixos, que a figura não menciona, o avaliador aplica o tipo de comando mais próximo e registra a correspondência em Observação; esse critério é do grupo de trabalho, não da norma.'],
+ ['N1 – Sanitário acessível e Tabela 7 (item B-01)', 'Verifique observações na versão de consulta impressa.'],
+ ['N2 – Unidade de análise e divisão em duas fichas', 'Verifique observações na versão de consulta impressa.'],
+ ['N3 –Alturas de comandos e controles (item L-08)', 'As alturas por tipo de comando constam apenas da Figura 26 (4.6.9). Elas foram conferidas na versão em PDF da norma, e o parâmetro do item L-08 remete à figura. Para capelas e equipamentos fixos, que a figura não menciona, o avaliador aplica o tipo de comando mais próximo e registra a correspondência em Observação; esse critério é do grupo de trabalho, não da norma.'],
  ['N4 – Pia ou cuba de laboratório (item L-09)', 'A NBR 9050 não tem parâmetro específico para pias de bancada de laboratório. Foram adotadas, por analogia, as medidas do lavatório acessível (7.5 e; Figura 99). No laudo, a referência deve ser apresentada como analogia, não como exigência literal da norma.'],
  ['N5 – Chuveiro de emergência e lava-olhos (item L-11)', 'O item não é requisito da NBR 9050. Foi incluído por ser ponto de segurança recorrente em laboratórios, com referência complementar na ANSI/ISEA Z358.1. Registrar como recomendação, e não como não conformidade normativa.'],
  ['N6 – Sinalização tátil no piso (itens C-09, R-06, E-09 e S-05)', 'A NBR 9050:2020 remete a sinalização tátil de piso para a ABNT NBR 16537:2016. Nas divergências entre texto e figura da NBR 16537, o grupo de trabalho decidiu adotar os valores expressos no texto e desconsiderar os das figuras.'],
  ['N7 – Flexibilizações para edificações existentes e reformas', 'A NBR 9050:2020 admite, em vários itens, soluções inferiores à regra geral para edificações existentes ou em reforma, quase sempre condicionadas à impraticabilidade comprovada tecnicamente ou por laudo. Nas fichas, esses itens têm o código marcado com asterisco (*). O elemento que não atende à regra geral é registrado como não conformidade (NC), e o avaliador apenas anota em Observação a possibilidade de flexibilização e a seção correspondente. Julgar se a impraticabilidade está demonstrada não cabe à visita: essa análise fica para a fase de laudos e projetos. As tolerâncias dimensionais (6.11.2.4, 6.9 e 7.2) são de outra natureza: valem para qualquer edificação e, quando atendidas, a medida é conforme.']
 ];
 
+// Estado aberto/fechado das seções recolhíveis (sobrevive às re-renderizações da tela)
+const secAberta = {};
+const abre = (k, padrao) => (k in secAberta ? secAberta[k] : padrao) ? 'open' : '';
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.sec; if (k) secAberta[k] = e.target.open; }, true);
+
 function telaItens() {
-  return `<div class="card"><details><summary><b>Notas sobre os parâmetros (N3 a N7)</b></summary>${NOTAS.map(([t, x]) => `<h3>${esc(t)}</h3><p class="small">${esc(x)}</p>`).join('')}</details></div>` + GRUPOS.map(g => `<div class="card"><h2>${g.g} — ${g.nome}</h2>${g.itens.map(([cod]) => {
+  return `<div class="card"><details data-sec="notas" ${abre('notas', false)}><summary><b>Notas sobre os parâmetros (N1 a N7)</b></summary>${NOTAS.map(([t, x]) => `<h3>${esc(t)}</h3><p class="small">${esc(x)}</p>`).join('')}</details></div>` + GRUPOS.map(g => { const feitos = g.itens.filter(([c]) => V.itens[c].sit).length;
+   return `<div class="card"><details data-sec="G_${g.g}" ${abre('G_' + g.g, true)}><summary class="gsum"><h2>${g.g} — ${g.nome} <span class="small">(${feitos}/${g.itens.length})</span></h2></summary>${g.itens.map(([cod]) => {
     const i = ITEM[cod], r = V.itens[cod], nOc = V.ocorrencias.filter(o => o.cod === cod).length;
     return `<div class="it" id="it_${cod}"><div class="ih"><span class="c">${cod}${i.flex?'*':''}</span><span class="n">${esc(i.nome)}</span>
       <div class="seg">${['C','NC','NA','ND'].map(s => `<button data-sit="${cod}" data-v="${s}" aria-pressed="${r.sit===s}">${s}</button>`).join('')}</div></div>
-      <details><summary class="small">Parâmetro de referência</summary><div class="par">${esc(i.par)}</div></details>
+      <details data-sec="P_${cod}" ${abre('P_' + cod, false)}><summary class="small">Parâmetro de referência</summary><div class="par">${esc(i.par)}</div></details>
       ${cod==='B-01' ? `<div class="ex"><input data-sa placeholder="Sanitário(s) que atendem: SA-1, SA-2… e distância" value="${esc(V.sa)}"></div>` : ''}
       <div class="ex"><input data-obs="${cod}" placeholder="${r.sit==='ND'?'Motivo de não determinado (obrigatório)':'Observação'}" value="${esc(r.obs)}"></div>
       ${r.sit==='NC' ? `<div class="row" style="margin-top:8px">${i.flex ? `<label class="check"><input type="checkbox" data-flex="${cod}" ${r.flex?'checked':''}>Flexibilização possível (nota N7)</label>` : ''}
         <span class="${nOc?'okc':'err'}">${nOc} ocorrência(s)</span><button data-novaoc="${cod}">+ Ocorrência ${cod}</button></div>` : ''}</div>`;
-  }).join('')}</div>`).join('');
+  }).join('')}</details></div>`; }).join('');
 }
 
 function telaOcs() {
