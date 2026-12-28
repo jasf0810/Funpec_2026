@@ -32,6 +32,12 @@ desses arquivos.
 - D5 Equipe: mínimo 2 pessoas; todos os membros respondem pelo levantamento.
 - D6 Validação: pendências obrigatórias e avisos; exportar com pendências é
   permitido, e elas vão registradas no dados.json.
+- D7 Documento da vistoria: uma "versão impressa" da ficha, no layout dos modelos
+  (3_Ficha_do_Laboratorio, 5_Registro_de_Ocorrencias), é a fonte única para duas saídas:
+  (a) ficha.html autocontida (fotos embutidas) incluída automaticamente em todo .zip,
+  como backup legível; (b) botão "Gerar PDF" via impressão do Chrome ("Salvar como PDF").
+  Se a impressão falhar no app instalado no Android, gerar o PDF em JavaScript puro
+  usando o mesmo layout.
 
 ## Convenções
 - HTML, CSS e JavaScript puros, sem build e sem dependências externas.
@@ -53,7 +59,6 @@ desses arquivos.
 - Antes de concluir uma fase, testar no navegador o que foi alterado.
 
 ## Em aberto
-- Gerar em campo um PDF da ficha preenchida, ou só o .zip?
 - Fotos vinculadas também a itens (não só a ocorrências)? Fotos gerais do ambiente?
 - Ficha da edificação (ED: grupos A, C, R, E, V, P) — aguardando modelos.
 - Numeração fixa das ocorrências (anular em vez de excluir) — proposta para v0.2.
