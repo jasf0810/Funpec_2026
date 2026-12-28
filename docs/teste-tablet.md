@@ -41,17 +41,17 @@ Para cada passo marque OK, FALHOU ou OBS e escreva o que viu.
 ## 5. Verificar e exportar
 
 ### 5A. Sem internet (modo avião)
+(Versão do app com a D8: o app só baixa o arquivo, nunca abre a tela de compartilhamento.)
 1. Aba "Verificar e exportar". As pendências e avisos aparecem de forma compreensível?
 2. Exporte com pendências (deixe algo faltando de propósito). Permite exportar?
-3. Corrija e exporte de novo, ainda sem internet. O arquivo é gerado? Abriu a tela de compartilhamento ou baixou direto?
+3. Corrija e exporte de novo, ainda sem internet. O arquivo é baixado e aparece o aviso "gerado… baixado para o tablet"?
 4. Anote onde o arquivo ficou (por exemplo, pasta Downloads) e o nome. Esperado: ED1-LB1_AAAA-MM-DD.zip.
-5. Reabra o app. A visita aparece como "exportada"?
+5. Reabra o app. A visita aparece como "arquivo gerado em …"? (Cancele o seletor do Chrome uma vez: o aviso deve dizer que, se você cancelou, o arquivo não foi salvo.)
 
 ### 5B. Com internet
-1. Ligue o Wi-Fi e exporte de novo. Aparece a tela de compartilhamento do Android com a opção "Drive"?
-2. Escolha "Drive" e salve na pasta de testes (não use "Visitas Realizadas"). Funcionou?
-3. Alternativa: envie ao Drive o .zip gerado em 5A, pelo app Drive ou pelo navegador. Funcionou?
-4. Se não compartilhar, o download alternativo funciona? Onde o arquivo foi parar?
+1. Com internet, abra o app Drive, toque em "+" e "Fazer upload" e envie o .zip gerado em 5A para a pasta de testes (não use "Visitas Realizadas"). Funcionou?
+2. Ao tentar excluir a visita, o aviso pede para conferir o Drive antes?
+3. Na aba Itens, a seção "Notas sobre os parâmetros (N3 a N7)" abre e é legível?
 
 ## 6. Conferência do .zip (no computador)
 1. Baixe o .zip do Drive e abra.

@@ -1,6 +1,6 @@
 // Service worker: guarda o app no tablet para funcionar sem internet.
 // Ao publicar nova versão do app, altere VERSAO para forçar a atualização.
-const VERSAO = 'levantamento-v0.1.0';
+const VERSAO = 'levantamento-v0.1.1';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

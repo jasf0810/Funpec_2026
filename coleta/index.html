@@ -208,10 +208,10 @@ async function telaInicial() {
   const vs = (await dbAll('visitas')).sort((a,b) => (b.atualizada||b.criada).localeCompare(a.atualizada||a.criada));
   $('app').innerHTML = `<div class="row" style="margin-bottom:12px"><button class="pri" id="bNova">+ Nova visita a laboratório</button></div>` +
     (vs.length ? vs.map(v => { const p = pendencias(v); return `<div class="card vis"><div class="t"><h3>${esc(v.id_.ed||'ED-?')} · ${esc(v.id_.lb||'LB-?')} — ${esc(v.id_.nome||'(sem nome)')}</h3>
-      <div class="small">${esc(v.id_.data)} · ${v.ocorrencias.length} ocorrência(s) · ${p.erros.length ? `<span class="err">${p.erros.length} pendência(s)</span>` : '<span class="okc">completa</span>'} · ${v.exportada ? 'exportada ' + esc(v.exportada.slice(0,10)) : '<b>não exportada</b>'}</div></div>
+      <div class="small">${esc(v.id_.data)} · ${v.ocorrencias.length} ocorrência(s) · ${p.erros.length ? `<span class="err">${p.erros.length} pendência(s)</span>` : '<span class="okc">completa</span>'} · ${v.exportada ? 'arquivo gerado em ' + esc(v.exportada.slice(0,10)) : '<b>arquivo ainda não gerado</b>'}</div></div>
       <button data-abrir="${v.id}">Abrir</button><button data-exp="${v.id}">Exportar</button><button class="ghost" data-del="${v.id}">Excluir</button></div>`; }).join('')
      : `<div class="empty">Nenhuma visita registrada neste tablet.<br>Toque em “Nova visita” para começar.</div>`) +
-    `<p class="small">Os dados ficam apenas neste tablet até serem exportados. Exporte ao fim de cada visita e envie o arquivo para a pasta “Visitas Realizadas” no Drive.</p>`;
+    `<p class="small">Os dados ficam apenas neste tablet até o arquivo ser enviado ao Drive. Ao fim de cada visita, toque em Exportar (o arquivo .zip é baixado para o tablet) e, com internet, envie-o para a pasta “Visitas Realizadas” pelo app Drive.</p>`;
 }
 
 function abas() {
@@ -251,8 +251,16 @@ function telaId() {
    <div class="chips" id="eqSug"></div></div>`;
 }
 
+const NOTAS = [
+ ['N3 – Alturas de comandos e controles (item L-08)', 'As alturas por tipo de comando constam apenas da Figura 26 (4.6.9). Elas foram conferidas na versão em PDF da norma, e o parâmetro do item L-08 remete à figura. Para capelas e equipamentos fixos, que a figura não menciona, o avaliador aplica o tipo de comando mais próximo e registra a correspondência em Observação; esse critério é do grupo de trabalho, não da norma.'],
+ ['N4 – Pia ou cuba de laboratório (item L-09)', 'A NBR 9050 não tem parâmetro específico para pias de bancada de laboratório. Foram adotadas, por analogia, as medidas do lavatório acessível (7.5 e; Figura 99). No laudo, a referência deve ser apresentada como analogia, não como exigência literal da norma.'],
+ ['N5 – Chuveiro de emergência e lava-olhos (item L-11)', 'O item não é requisito da NBR 9050. Foi incluído por ser ponto de segurança recorrente em laboratórios, com referência complementar na ANSI/ISEA Z358.1. Registrar como recomendação, e não como não conformidade normativa.'],
+ ['N6 – Sinalização tátil no piso (itens C-09, R-06, E-09 e S-05)', 'A NBR 9050:2020 remete a sinalização tátil de piso para a ABNT NBR 16537:2016. Nas divergências entre texto e figura da NBR 16537, o grupo de trabalho decidiu adotar os valores expressos no texto e desconsiderar os das figuras.'],
+ ['N7 – Flexibilizações para edificações existentes e reformas', 'A NBR 9050:2020 admite, em vários itens, soluções inferiores à regra geral para edificações existentes ou em reforma, quase sempre condicionadas à impraticabilidade comprovada tecnicamente ou por laudo. Nas fichas, esses itens têm o código marcado com asterisco (*). O elemento que não atende à regra geral é registrado como não conformidade (NC), e o avaliador apenas anota em Observação a possibilidade de flexibilização e a seção correspondente. Julgar se a impraticabilidade está demonstrada não cabe à visita: essa análise fica para a fase de laudos e projetos. As tolerâncias dimensionais (6.11.2.4, 6.9 e 7.2) são de outra natureza: valem para qualquer edificação e, quando atendidas, a medida é conforme.']
+];
+
 function telaItens() {
-  return GRUPOS.map(g => `<div class="card"><h2>${g.g} — ${g.nome}</h2>${g.itens.map(([cod]) => {
+  return `<div class="card"><details><summary><b>Notas sobre os parâmetros (N3 a N7)</b></summary>${NOTAS.map(([t, x]) => `<h3>${esc(t)}</h3><p class="small">${esc(x)}</p>`).join('')}</details></div>` + GRUPOS.map(g => `<div class="card"><h2>${g.g} — ${g.nome}</h2>${g.itens.map(([cod]) => {
     const i = ITEM[cod], r = V.itens[cod], nOc = V.ocorrencias.filter(o => o.cod === cod).length;
     return `<div class="it" id="it_${cod}"><div class="ih"><span class="c">${cod}${i.flex?'*':''}</span><span class="n">${esc(i.nome)}</span>
       <div class="seg">${['C','NC','NA','ND'].map(s => `<button data-sit="${cod}" data-v="${s}" aria-pressed="${r.sit===s}">${s}</button>`).join('')}</div></div>
@@ -325,9 +333,9 @@ function telaVerif() {
    <div class="card"><h2 class="${erros.length?'err':'okc'}">${erros.length ? erros.length + ' pendência(s) obrigatória(s)' : 'Nenhuma pendência obrigatória'}</h2>
      <ul class="msg">${erros.map(e => `<li class="err">${esc(e)}</li>`).join('')}</ul>
      ${avisos.length ? `<h3 class="wrn" style="margin-top:12px">${avisos.length} aviso(s)</h3><ul class="msg">${avisos.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}</div>
-   <div class="card"><h2>Exportar</h2><p class="small">Gera um arquivo .zip com dados.json, itens.csv, ocorrencias.csv e a pasta fotos/. No Android, escolha “Drive” na tela de compartilhamento e salve na pasta “Visitas Realizadas”.</p>
+   <div class="card"><h2>Exportar</h2><p class="small">Gera um arquivo .zip com dados.json, itens.csv, ocorrencias.csv e a pasta fotos/ e o baixa para o tablet (normalmente na pasta Downloads). Funciona sem internet. Depois, com internet, envie o arquivo para a pasta “Visitas Realizadas” pelo app Drive.</p>
      <button class="pri" data-exp="${V.id}">${erros.length ? 'Exportar mesmo com pendências' : 'Exportar visita'}</button>
-     ${V.exportada ? `<p class="small">Última exportação: ${esc(V.exportada.replace('T',' ').slice(0,16))}</p>` : ''}</div>`;
+     ${V.exportada ? `<p class="small">Último arquivo gerado: ${esc(V.exportada.replace('T',' ').slice(0,16))}</p>` : ''}</div>`;
 }
 
 // ============ EXPORTAÇÃO (ZIP sem compressão) ============
@@ -366,12 +374,10 @@ async function exportar(id) {
     {nome:'dados.json', dados:enc.encode(JSON.stringify(dados, null, 2))},
     {nome:'itens.csv', dados:enc.encode(csv([['Ficha','Código','Item','Situação','Observação','Flexibilização possível'], ...dados.itens.map(i => [v.id_.lb, i.codigo, i.item, i.situacao, i.observacao, i.flexibilizacao_possivel?'sim':''])]))},
     {nome:'ocorrencias.csv', dados:enc.encode(csv([['Ficha','Nº','Código','Local','Valor medido ou descrição','Observação','Fotos'], ...dados.ocorrencias.map(o => [v.id_.lb, o.numero, o.codigo, o.local, o.valor, o.observacao, o.fotos.join(', ')])]))});
-  const nome = `${prefixo(v)}_${v.id_.data || hoje()}.zip`, blob = zip(arqs), file = new File([blob], nome, {type:'application/zip'});
-  let ok = false;
-  try { if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:nome}); ok = true; } } catch (e) { if (e.name === 'AbortError') return; }
-  if (!ok) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+  const nome = `${prefixo(v)}_${v.id_.data || hoje()}.zip`, blob = zip(arqs);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   v.exportada = new Date().toISOString(); await dbPut('visitas', v); if (V && V.id === id) V.exportada = v.exportada;
-  await avisar(`Arquivo ${nome} gerado (${(blob.size/1048576).toFixed(1)} MB). Confira se foi salvo no Drive antes de apagar a visita do tablet.`);
+  await avisar(`Arquivo ${nome} gerado (${(blob.size/1048576).toFixed(1)} MB) e baixado para o tablet, normalmente na pasta Downloads. Se você cancelou o seletor de salvamento do Chrome, o arquivo não foi salvo: exporte de novo. Com internet, envie-o ao Drive (app Drive, “+”, Fazer upload) e confira lá antes de apagar a visita do tablet.`);
   render();
 }
 
@@ -387,7 +393,7 @@ document.addEventListener('click', async e => {
   else if (d.abrir) { V = await dbGet('visitas', d.abrir); aba = 'id'; render(); }
   else if (d.exp) { if (V) { clearTimeout(tSave); await dbPut('visitas', V); } exportar(d.exp); }
   else if (d.del) { const v = await dbGet('visitas', d.del);
-    if (await confirmar(`Excluir ${v.id_.ed} · ${v.id_.lb} ${v.id_.nome} e todas as fotos deste tablet? ${v.exportada ? '' : 'ATENÇÃO: esta visita nunca foi exportada.'}`, 'Excluir')) {
+    if (await confirmar(`Excluir ${v.id_.ed} · ${v.id_.lb} ${v.id_.nome} e todas as fotos deste tablet? ${v.exportada ? 'Confira no Drive que o arquivo desta visita foi enviado antes de excluir.' : 'ATENÇÃO: o arquivo desta visita nunca foi gerado.'}`, 'Excluir')) {
       for (const f of [...v.plantaFotos, ...v.ocorrencias.flatMap(o => o.fotos)]) await dbDel('fotos', f.id);
       await dbDel('visitas', d.del); telaInicial(); } }
   else if (d.aba) { aba = d.aba; scrollTo(0,0); render(); }

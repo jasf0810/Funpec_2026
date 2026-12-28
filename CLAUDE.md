@@ -74,4 +74,3 @@ desses arquivos.
 - Ficha da edificação (ED: grupos A, C, R, E, V, P): implementação planejada (D9); modelo em docs/referencias (não versionado), a ficha de 15/11/2026 está desatualizada em relação ao digital.
 - Numeração fixa das ocorrências (anular em vez de excluir) — proposta para v0.2.
 - Teste em tablet real e publicação no GitHub Pages.
-- Ajustar o app à D8: mensagem pós-exportação e marcador "exportada" (ver achados em docs/teste-tablet.md).
