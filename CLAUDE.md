@@ -42,6 +42,13 @@ desses arquivos.
   ao Drive depois, pelo app Drive, com internet. O app não depende do compartilhamento
   do Android. Substitui o "navigator.share" da D3. O app não deve afirmar que o arquivo
   foi salvo no Drive nem marcar a visita como exportada sem ter certeza do download.
+- D9 Ficha da edificação (ED): cadastro separado por prédio, preenchido uma vez e
+  vinculado às visitas LB pelo número (ED-n). Exportada em .zip próprio
+  (ED<n>_AAAA-MM-DD.zip, com fotos nomeadas ED<n>_Fnn.jpg), e não dentro do .zip dos
+  laboratórios. Sanitários: inventário SA-1… e um bloco B-02 a B-11 por sanitário; o
+  B-01 da ficha LB escolhe qual SA atende o laboratório.
+- D10 Ficha fotográfica (modelo 6) descartada: a foto fica ligada à ocorrência e à planta.
+  Sem fotos gerais (fachada, vista geral) por enquanto.
 
 ## Convenções
 - HTML, CSS e JavaScript puros, sem build e sem dependências externas.
@@ -63,8 +70,8 @@ desses arquivos.
 - Antes de concluir uma fase, testar no navegador o que foi alterado.
 
 ## Em aberto
-- Fotos vinculadas também a itens (não só a ocorrências)? Fotos gerais do ambiente?
-- Ficha da edificação (ED: grupos A, C, R, E, V, P) — aguardando modelos.
+- Fotos vinculadas também a itens (não só a ocorrências)?
+- Ficha da edificação (ED: grupos A, C, R, E, V, P): implementação planejada (D9); modelo em docs/referencias (não versionado), a ficha de 15/11/2026 está desatualizada em relação ao digital.
 - Numeração fixa das ocorrências (anular em vez de excluir) — proposta para v0.2.
 - Teste em tablet real e publicação no GitHub Pages.
 - Ajustar o app à D8: mensagem pós-exportação e marcador "exportada" (ver achados em docs/teste-tablet.md).
